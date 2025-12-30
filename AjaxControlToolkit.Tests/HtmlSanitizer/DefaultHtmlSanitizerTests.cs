@@ -3,6 +3,7 @@ using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using NUnit.Framework.Legacy;
 
 namespace AjaxControlToolkit.Tests.HtmlSanititzer {
 
@@ -22,7 +23,7 @@ namespace AjaxControlToolkit.Tests.HtmlSanititzer {
 
             // Assert
             string expected = "<a href=\"&#39;&#39;;!--\"></a>";
-            Assert.AreEqual(expected, actual);
+            Assert.That(expected, Is.EqualTo(actual));
         }
 
         // A test for Image Xss vector

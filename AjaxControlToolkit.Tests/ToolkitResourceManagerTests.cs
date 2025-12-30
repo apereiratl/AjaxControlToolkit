@@ -17,21 +17,21 @@ namespace AjaxControlToolkit.Tests {
         public void DerivedStyleLinkGeneration() {
             var testCalendar = new TestCalendar();
             var testCalendarStyleHref = ToolkitResourceManager.GetStyleHref(new ToolkitResourceManager.ResourceEntry("MyCalendar", testCalendar.GetType(), 0), testCalendar, TestGetWebResourceUrl);
-            Assert.AreEqual("CustomHash.MyCalendar.min.css", testCalendarStyleHref);
+            Assert.That("CustomHash.MyCalendar.min.css", Is.EqualTo(testCalendarStyleHref));
         }
 
         [Test]
         public void BaseStyleLinkGeneration() {
             var calendar = new CalendarExtender();
             var calendarStyleHref = ToolkitResourceManager.GetStyleHref(new ToolkitResourceManager.ResourceEntry("Calendar", calendar.GetType(), 0), calendar, TestGetWebResourceUrl);
-            Assert.AreEqual("ToolkitHash.AjaxControlToolkit.Styles.Calendar.min.css", calendarStyleHref);
+            Assert.That("ToolkitHash.AjaxControlToolkit.Styles.Calendar.min.css", Is.EqualTo(calendarStyleHref));
         }
 
         [Test]
         public void BaseStyleInDerivedClassLinkGeneration() {
             var testCalendar = new TestCalendar();
             var testCalendarStyleHref = ToolkitResourceManager.GetStyleHref(new ToolkitResourceManager.ResourceEntry("Calendar", testCalendar.GetType().BaseType, 0), testCalendar, TestGetWebResourceUrl);
-            Assert.AreEqual("ToolkitHash.AjaxControlToolkit.Styles.Calendar.min.css", testCalendarStyleHref);
+            Assert.That("ToolkitHash.AjaxControlToolkit.Styles.Calendar.min.css", Is.EqualTo(testCalendarStyleHref));
         }
 
         string TestGetWebResourceUrl(Type type, string resourceName) {

@@ -1,13 +1,6 @@
 ﻿using NUnit.Framework;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using AjaxControlToolkit;
-using System.Web.UI;
-using System.IO;
 using Moq;
-using System.Xml;
 using AjaxControlToolkit.HtmlEditor.Sanitizer;
 
 namespace AjaxControlToolkit.Tests {
@@ -22,7 +15,7 @@ namespace AjaxControlToolkit.Tests {
             var text = "Please click <a href=\"www.curl.com\">here</a>.";
             var actual = extender.Decode(text);
             var expected = text;
-            Assert.AreEqual(expected, actual);
+            Assert.That(expected, Is.EqualTo(actual));
         }
 
         [Test]
@@ -36,7 +29,7 @@ namespace AjaxControlToolkit.Tests {
             var text = "<span>text</span><br />";
             var actual = extender.Decode(text);
             var expected = text;
-            Assert.AreEqual(expected, actual);
+            Assert.That(expected, Is.EqualTo(actual));
         }
 
         [Test]
@@ -49,7 +42,7 @@ namespace AjaxControlToolkit.Tests {
             var actual = extender.Decode(text);
             var expected = text;
 
-            Assert.AreEqual(expected, actual);
+            Assert.That(expected, Is.EqualTo(actual));
         }
 
         [Test]
@@ -61,7 +54,7 @@ namespace AjaxControlToolkit.Tests {
             var text = @" <script>";
             var actual = extender.Decode(text);
 
-            Assert.AreEqual(" ", actual);
+            Assert.That(" ", Is.EqualTo(actual));
         }
 
         [Test]
@@ -74,8 +67,8 @@ namespace AjaxControlToolkit.Tests {
                     <img src=""data:image/png;base64,iVBOReprst"">
                 ");
 
-                Assert.True(decodedText.Contains("data:image/png"));
-                Assert.False(decodedText.Contains("data:text/javascript"));
+                Assert.That(decodedText.Contains("data:image/png"));
+                Assert.That(!decodedText.Contains("data:text/javascript"));
             }
         }
 
@@ -85,40 +78,40 @@ namespace AjaxControlToolkit.Tests {
                 html.EnableSanitization = false;
 
                 // was "Z"
-                Assert.AreEqual("A", html.Decode("A<script>Z"));
+                Assert.That("A", Is.EqualTo(html.Decode("A<script>Z")));
 
                 // was "<script>Z"
-                Assert.AreEqual("", html.Decode("<script>Z"));
+                Assert.That("", Is.EqualTo(html.Decode("<script>Z")));
 
-                Assert.AreEqual("AZ", html.Decode("A<script attr>...</script attr>Z"));
+                Assert.That("AZ", Is.EqualTo(html.Decode("A<script attr>...</script attr>Z")));
 
                 // was "Hello world!alert()" - see https://github.com/DevExpress/AjaxControlToolkit/issues/525
-                Assert.AreEqual(
+                Assert.That(
                     "Hello world! ",
-                    html.Decode("Hello world! <script>alert();</script>")
+                    Is.EqualTo(html.Decode("Hello world! <script>alert();</script>"))
                 );
 
                 // was "<style</style>" - see https://github.com/DevExpress/AjaxControlToolkit/issues/513
                 var issue513html = "<style><!-- body { font-family: Script; } --></style>";
-                Assert.AreEqual(issue513html, html.Decode(issue513html));
+                Assert.That(issue513html, Is.EqualTo(html.Decode(issue513html)));
 
                 // was "<pClick me</a></p>"
-                Assert.AreEqual(
+                Assert.That(
                     "<p><a>Click me</a></p>",
-                    html.Decode("<p><a href='javascript:alert()'>Click me</a></p>")
+                    Is.EqualTo(html.Decode("<p><a href='javascript:alert()'>Click me</a></p>"))
                 );
 
                 var comment = "<!-- behavior of expression filter data:text/plain -->";
-                Assert.AreEqual(comment, html.Decode(comment));
+                Assert.That(comment, Is.EqualTo(html.Decode(comment)));
 
-                Assert.AreEqual(
+                Assert.That(
                     "<p><p><p><p>",
-                    html.Decode(
+                    Is.EqualTo(html.Decode(
                         "<p style='width: expression(1)'>" +
                         "<p style='position: absolute'>" +
                         "<p style='filter: inherit'>" +
                         "<p style='behavior: url(something.htc)>"
-                    )
+                    ))
                 );
             }
         }

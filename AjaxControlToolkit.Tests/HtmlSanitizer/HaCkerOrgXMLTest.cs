@@ -1,11 +1,10 @@
 ﻿using AjaxControlToolkit.HtmlEditor.Sanitizer;
 using NUnit.Framework;
-using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Xml;
+using NUnit.Framework.Legacy;
 
 namespace AjaxControlToolkit.Tests.HtmlSanititzer {
 

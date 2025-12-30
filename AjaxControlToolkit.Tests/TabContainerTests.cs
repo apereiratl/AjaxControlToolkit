@@ -21,7 +21,7 @@ namespace AjaxControlToolkit.Tests {
                 var layout = wrapper.RenderAttributes();
                 var classValue = GetClassAttribute(layout);
 
-                Assert.AreEqual(testCssClass, classValue);
+                Assert.That(testCssClass,Is.EqualTo(classValue));
             }
         }
 

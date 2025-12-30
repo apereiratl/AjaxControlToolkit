@@ -21,9 +21,9 @@ Uploaded data value
 
             var result = MultipartFormDataParser.ParseHeaderInfo(Encoding.UTF8.GetBytes(ieSource), Encoding.UTF8);
 
-            Assert.AreEqual("AjaxFileUploadTest.txt", result.FileName);
-            Assert.AreEqual("text/plain", result.ContentType);
-            Assert.AreEqual("Uploaded data value", ieSource.Substring(result.StartIndex, ieSource.Length - result.StartIndex - result.BoundaryDelimiterLength + ("\r\n").Length));
+            Assert.That("AjaxFileUploadTest.txt", Is.EqualTo(result.FileName));
+            Assert.That("text/plain", Is.EqualTo(result.ContentType));
+            Assert.That("Uploaded data value", Is.EqualTo(ieSource.Substring(result.StartIndex, ieSource.Length - result.StartIndex - result.BoundaryDelimiterLength + ("\r\n").Length)));
         }
 
         [Test]
@@ -40,9 +40,9 @@ Uploaded data value
             var result = MultipartFormDataParser.ParseHeaderInfo(bytes, encoding);
             var dataValueBytes = encoding.GetBytes("Uploaded data value");
 
-            Assert.AreEqual("ºªãõ.txt", result.FileName);
-            Assert.AreEqual("text/plain", result.ContentType);
-            Assert.AreEqual(bytes.StartingIndex(dataValueBytes).First(), result.StartIndex);
+            Assert.That("ºªãõ.txt", Is.EqualTo(result.FileName));
+            Assert.That("text/plain", Is.EqualTo(result.ContentType));
+            Assert.That(bytes.StartingIndex(dataValueBytes).First(), Is.EqualTo(result.StartIndex));
         }
 
         [Test]
@@ -61,9 +61,9 @@ Uploaded data value
 
             var result = MultipartFormDataParser.ParseHeaderInfo(Encoding.UTF8.GetBytes(ieSource), Encoding.UTF8);
 
-            Assert.AreEqual("AjaxFileUploadTest.txt", result.FileName);
-            Assert.AreEqual("text/html", result.ContentType);
-            Assert.AreEqual("Uploaded data value", ieSource.Substring(result.StartIndex, ieSource.Length - result.StartIndex - result.BoundaryDelimiterLength + ("\r\n").Length));
+            Assert.That("AjaxFileUploadTest.txt", Is.EqualTo(result.FileName));
+            Assert.That("text/html", Is.EqualTo(result.ContentType));
+            Assert.That("Uploaded data value", Is.EqualTo(ieSource.Substring(result.StartIndex, ieSource.Length - result.StartIndex - result.BoundaryDelimiterLength + ("\r\n").Length)));
         }
     }
 

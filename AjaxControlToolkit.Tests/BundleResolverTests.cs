@@ -58,9 +58,9 @@ namespace AjaxControlToolkit.Tests {
                 bundleTypes.AddRange(bundleControl.Dependecies);
             }
 
-            Assert.AreEqual(results.Count, bundleTypes.Distinct().Count());
+            Assert.That(results.Count, Is.EqualTo(bundleTypes.Distinct().Count()));
             foreach(var type in bundleTypes) {
-                Assert.IsTrue(results.Contains(type), "Can't resolve {0}", type);
+                Assert.That(results, Does.Contain(type), $"Can't resolve {type}");
             }
         }
 
@@ -102,9 +102,9 @@ namespace AjaxControlToolkit.Tests {
                 bundleTypes.AddRange(bundleControl.Dependecies);
             }
 
-            Assert.AreEqual(results.Count, bundleTypes.Count);
+            Assert.That(results.Count, Is.EqualTo(bundleTypes.Count));
             foreach (var type in bundleTypes) {
-                Assert.IsTrue(results.Contains(type));
+                Assert.That(results.Contains(type), Is.True);
             }
         }            
     }

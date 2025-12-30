@@ -22,47 +22,47 @@ namespace AjaxControlToolkit.Tests {
 
         [Test, SetUICulture("it")]
         public void InvariantLocaleForUnknownLocale() {
-            Assert.AreEqual("", _moqLocalization.Object.GetLocaleKey());
+            Assert.That("", Is.EqualTo(_moqLocalization.Object.GetLocaleKey()));
         }
 
         [Test, SetUICulture("en")]
         public void BaseLocaleForKnownBaseLocale() {
-            Assert.AreEqual("en", _moqLocalization.Object.GetLocaleKey());
+            Assert.That("en", Is.EqualTo(_moqLocalization.Object.GetLocaleKey()));
         }
 
         [Test, SetUICulture("en-AU")]
         public void SpecificLocaleForKnownSpecificLocale() {
-            Assert.AreEqual("en-AU", _moqLocalization.Object.GetLocaleKey());
+            Assert.That("en-AU", Is.EqualTo(_moqLocalization.Object.GetLocaleKey()));
         }
 
         [Test, SetUICulture("en-BZ")]
         public void BaseLocaleForSpecificLocale() {
-            Assert.AreEqual("en", _moqLocalization.Object.GetLocaleKey());
+            Assert.That("en", Is.EqualTo(_moqLocalization.Object.GetLocaleKey()));
         }
 
         [Test, SetUICulture("ru")]
         public void CustomLocale() {
             Localization.AddLocale("ru", "TestLocalizationRu", Assembly.GetExecutingAssembly());
-            Assert.AreEqual("ru", _moqLocalization.Object.GetLocaleKey());
+            Assert.That("ru", Is.EqualTo(_moqLocalization.Object.GetLocaleKey()));
         }
 
         [Test]
         public void CustomLocalizationEmbeddedScriptsName() {
             Localization.AddLocale("ru", "TestLocalizationRu", Assembly.GetExecutingAssembly());
-            Assert.IsTrue(_moqLocalization.Object.GetAllLocalizationEmbeddedScripts().Select(s => s.Name).Contains("TestLocalizationRu"));
+            Assert.That(_moqLocalization.Object.GetAllLocalizationEmbeddedScripts().Select(s => s.Name).Contains("TestLocalizationRu"), Is.True);
         }
 
         [Test]
         public void CustomLocalizationEmbeddedScriptsAssembly() {
             var assembly = Assembly.GetExecutingAssembly();
             Localization.AddLocale("ru", "TestLocalizationRu", assembly);
-            Assert.IsTrue(_moqLocalization.Object.GetAllLocalizationEmbeddedScripts().Select(s => s.SourceAssembly).Contains(assembly));
+            Assert.That(_moqLocalization.Object.GetAllLocalizationEmbeddedScripts().Select(s => s.SourceAssembly).Contains(assembly), Is.True);
         }
 
         [Test]
         public void BuiltinLocalizationEmbeddedScriptsAssembly() {
             var toolkitAssembly = typeof(Localization).Assembly;
-            Assert.IsTrue(_moqLocalization.Object.GetAllLocalizationEmbeddedScripts().Where(r => r.Name == "Localization.Resources").Select(s => s.SourceAssembly).Contains(toolkitAssembly));
+            Assert.That(_moqLocalization.Object.GetAllLocalizationEmbeddedScripts().Where(r => r.Name == "Localization.Resources").Select(s => s.SourceAssembly).Contains(toolkitAssembly), Is.True);
         }
 
         [Test, SetUICulture("ru")]
@@ -76,7 +76,7 @@ namespace AjaxControlToolkit.Tests {
             var assembly = Assembly.GetExecutingAssembly();
             Localization.AddLocale("ru", "TestLocalizationRu", assembly);
 
-            Assert.IsTrue(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Name).Contains("TestLocalizationRu.js"));
+            Assert.That(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Name).Contains("TestLocalizationRu.js"), Is.True);
         }
 
         [Test, SetUICulture("ru")]
@@ -90,7 +90,7 @@ namespace AjaxControlToolkit.Tests {
             var assembly = Assembly.GetExecutingAssembly();
             Localization.AddLocale("ru", "TestLocalizationRu", assembly);
 
-            Assert.IsTrue(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Name).Contains("TestLocalizationRu.min.js"));
+            Assert.That(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Name).Contains("TestLocalizationRu.min.js"), Is.True);
         }
 
         [Test, SetUICulture("ru")]
@@ -102,7 +102,7 @@ namespace AjaxControlToolkit.Tests {
             var assembly = Assembly.GetExecutingAssembly();
             Localization.AddExternalLocale("ru", (locale) => new ScriptReference("external"));
 
-            Assert.IsTrue(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Path).Contains("external"));
+            Assert.That(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Path).Contains("external"), Is.True);
         }
 
         [Test, SetUICulture("ru")]
@@ -116,8 +116,8 @@ namespace AjaxControlToolkit.Tests {
             Localization.AddLocale("ru", "TestLocalizationRu", assembly);
             Localization.AddExternalLocale("ru", (locale) => new ScriptReference("external"));
 
-            Assert.IsTrue(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Path).Contains("external"));
-            Assert.IsFalse(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Name).Contains("TestLocalizationRu.min.js"));
+            Assert.That(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Path).Contains("external"), Is.True);
+            Assert.That(_localization.Object.GetLocalizationScriptReferences().Select(s => s.Name).Contains("TestLocalizationRu.min.js"), Is.False);
         }
     }
 }

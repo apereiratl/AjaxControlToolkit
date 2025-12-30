@@ -37,7 +37,7 @@ namespace AjaxControlToolkit.Tests {
             var request = new WorkerRequest(testBody, testQuery, testContentType);
             var context = new HttpContext(request);
             AjaxFileUploadHelper.Process(context);
-            Assert.True(File.Exists(Path.Combine(_tempFolder, "E63F2078-D5C7-66FA-5CAD-02C169149BD5", "aaa.jpg.tmp")));
+            Assert.That(File.Exists(Path.Combine(_tempFolder, "E63F2078-D5C7-66FA-5CAD-02C169149BD5", "aaa.jpg.tmp")), Is.True);
         }
 
         [Test]
@@ -45,7 +45,7 @@ namespace AjaxControlToolkit.Tests {
             var request = new WorkerRequest(testBody, testQueryNoExtension, testContentType);
             var context = new HttpContext(request);
             AjaxFileUploadHelper.Process(context);
-            Assert.True(File.Exists(Path.Combine(_tempFolder, "E63F2078-D5C7-66FA-5CAD-02C169149BD5", "aaa.tmp")));
+            Assert.That(File.Exists(Path.Combine(_tempFolder, "E63F2078-D5C7-66FA-5CAD-02C169149BD5", "aaa.tmp")), Is.True);
         }
 
         [Test, Timeout(5000)]
@@ -95,7 +95,7 @@ namespace AjaxControlToolkit.Tests {
             var request = new WorkerRequest(testBody, testQueryFilenameInvalidChars, testContentType);
             var context = new HttpContext(request);
             AjaxFileUploadHelper.Process(context);
-            Assert.True(File.Exists(Path.Combine(_tempFolder, "E63F2078-D5C7-66FA-5CAD-02C169149BD5", "a-a-a.jpg.tmp")));
+            Assert.That(File.Exists(Path.Combine(_tempFolder, "E63F2078-D5C7-66FA-5CAD-02C169149BD5", "a-a-a.jpg.tmp")), Is.True);
         }
     }
 }

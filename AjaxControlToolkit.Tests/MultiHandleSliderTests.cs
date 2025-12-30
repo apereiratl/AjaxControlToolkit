@@ -8,7 +8,7 @@ namespace AjaxControlToolkit.Tests {
         [Test]
         public void MultiHandleSliderTargets_Runtime() {
             var extender = new MultiHandleSliderExtender();
-            Assert.IsNotNull(extender.MultiHandleSliderTargets);
+            Assert.That(extender.MultiHandleSliderTargets, Is.Not.Null);
         }
     }
 

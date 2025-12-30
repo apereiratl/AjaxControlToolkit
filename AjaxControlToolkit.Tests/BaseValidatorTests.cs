@@ -8,7 +8,7 @@ namespace AjaxControlToolkit.Tests {
         [Test]
         public void MaskedEditValidatorInheritance() {
             var validator = new MaskedEditValidator();
-            Assert.AreEqual(typeof(System.Web.UI.WebControls.BaseValidator), validator.GetType().BaseType);
+            Assert.That(typeof(System.Web.UI.WebControls.BaseValidator), Is.EqualTo(validator.GetType().BaseType));
         }
     }
 }
